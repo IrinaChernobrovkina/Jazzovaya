@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Саша Джазовая — Самообладание и публичные выступления</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-deep: #080C14;
+  --bg-mid: #0E1420;
+  --bg-card: rgba(201, 168, 76, 0.03);
+  --bg-card-solid: #0F1520;
+  --bg-card-hover: rgba(201, 168, 76, 0.06);
+  --bg-card-border: rgba(201, 168, 76, 0.10);
+  --accent: #C9A84C;
+  --accent-soft: rgba(201, 168, 76, 0.15);
+  --accent-glow: rgba(201, 168, 76, 0.08);
+  --accent-warm: #E2C36B;
+  --accent-bright: #F0D68A;
+  --text: #F0EAD6;
+  --text-muted: #A09882;
+  --text-dim: #6B6353;
+  --correct: #6EEAA0;
+  --correct-bg: rgba(110, 234, 160, 0.08);
+  --incorrect: #FF6B8A;
+  --incorrect-bg: rgba(255, 107, 138, 0.08);
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* ═══════════════════════════════════════ */
+/*         GRAIN OVERLAY (ANALOG WARMTH)  */
+/* ═══════════════════════════════════════ */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  animation: grainFade 1s ease-out 0.5s forwards;
+}
+
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -200%;
+  width: 500%;
+  height: 500%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 256px;
+  opacity: 0.028;
+  animation: grainShift 0.3s steps(1) infinite;
+}
+
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(-10px, -10px); }
+  66% { transform: translate(5px, 5px); }
+}
+
+@keyframes grainFade {
+  to { opacity: 1; }
+}
+
+/* ═══════════════════════════════════════ */
+/*         ATMOSPHERIC BACKGROUND         */
+/* ═══════════════════════════════════════ */
+
+.cosmos {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(201, 168, 76, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(201, 168, 76, 0.03) 0%, transparent 50%),
+    linear-gradient(170deg, #080C14 0%, #0E1420 35%, #111A26 60%, #0A0E16 100%);
+}
+
+.stars {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,240,200,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 35%, rgba(255,240,200,0.5) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,240,200,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 55%, rgba(255,240,200,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 20%, rgba(255,240,200,0.6) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 85% 45%, rgba(255,240,200,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 70%, rgba(255,240,200,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 80%, rgba(255,240,200,0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 75%, rgba(255,240,200,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 90%, rgba(255,240,200,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 5%, rgba(255,240,200,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 50%, rgba(255,240,200,0.25) 0%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 78% 62%, rgba(255,240,200,0.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 8%, rgba(255,240,200,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 42%, rgba(255,240,200,0.25) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 18% 88%, rgba(255,240,200,0.45) 0%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 65% 30%, rgba(255,240,200,0.55) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 82% 92%, rgba(255,240,200,0.35) 0%, transparent 100%);
+  animation: twinkle 8s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.75; }
+}
+
+/* Warm golden glow at bottom */
+.wave-glow {
+  position: fixed;
+  bottom: -80px;
+  left: -20%;
+  width: 140%;
+  height: 220px;
+  z-index: 0;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.wave-glow::before,
+.wave-glow::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 100%;
+  border-radius: 50% 50% 0 0;
+}
+
+.wave-glow::before {
+  background: radial-gradient(ellipse at 30% 100%, rgba(201, 168, 76, 0.12) 0%, transparent 60%);
+  animation: waveFloat 12s ease-in-out infinite;
+}
+
+.wave-glow::after {
+  background: radial-gradient(ellipse at 70% 100%, rgba(226, 195, 107, 0.08) 0%, transparent 55%);
+  animation: waveFloat 10s ease-in-out infinite reverse;
+}
+
+@keyframes waveFloat {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(20px) scaleY(1.15); }
+}
+
+/* Top ambient glow */
+.top-glow {
+  position: fixed;
+  top: -120px; right: -120px;
+  width: 450px; height: 450px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.05) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════ */
+/*              SCROLLBAR                 */
+/* ═══════════════════════════════════════ */
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--accent-soft); border-radius: 4px; }
+
+/* ═══════════════════════════════════════ */
+/*              LAYOUT                    */
+/* ═══════════════════════════════════════ */
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════ */
+/*          SCROLL REVEAL SYSTEM          */
+/* ═══════════════════════════════════════ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ═══════════════════════════════════════ */
+/*          DECORATIVE ELEMENTS           */
+/* ═══════════════════════════════════════ */
+
+.deco-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 48px auto;
+  width: 100px;
+}
+
+.deco-line::before,
+.deco-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--accent), transparent);
+  opacity: 0.25;
+}
+
+.deco-line span {
+  width: 5px; height: 5px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  margin: 0 10px;
+  opacity: 0.4;
+}
+
+/* ═══════════════════════════════════════ */
+/*             HERO SECTION               */
+/* ═══════════════════════════════════════ */
+
+.hero {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 140px;
+  background: linear-gradient(to bottom, transparent, var(--bg-deep));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 36px;
+  animation: fadeDown 0.8s ease-out;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.6); }
+}
+
+.hero h1 {
+  font-size: clamp(38px, 10vw, 56px);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  animation: fadeDown 0.8s ease-out 0.1s both;
+  position: relative;
+}
+
+/* Spotlight glow behind heading */
+.hero h1::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 320px; height: 180px;
+  background: radial-gradient(ellipse, rgba(201, 168, 76, 0.07) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero h1 em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--accent), var(--accent-warm), var(--accent-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-muted);
+  max-width: 360px;
+  margin: 0 auto 44px;
+  animation: fadeDown 0.8s ease-out 0.2s both;
+  line-height: 1.7;
+}
+
+.hero-cta { animation: fadeDown 0.8s ease-out 0.3s both; }
+
+/* ═══ PRIMARY BUTTON ═══ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--accent), #B8943E);
+  color: #0A0E16;
+  border: none;
+  padding: 17px 38px;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+}
+
+/* Glow behind button */
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: -15px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.25), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: -1;
+  border-radius: 100px;
+}
+
+.btn-primary:hover::before { opacity: 1; }
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(201, 168, 76, 0.35);
+}
+
+.btn-primary:active { transform: translateY(0); }
+.btn-primary .arrow { transition: transform 0.3s ease; }
+.btn-primary:hover .arrow { transform: translateX(5px); }
+
+/* Ripple */
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: rippleOut 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleOut {
+  to { transform: scale(3); opacity: 0; }
+}
+
+.hero-note {
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--text-dim);
+  animation: fadeDown 0.8s ease-out 0.4s both;
+  letter-spacing: 0.3px;
+}
+
+/* ═══ Author line ═══ */
+.hero-author {
+  margin-top: 52px;
+  animation: fadeDown 0.8s ease-out 0.5s both;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+}
+
+.hero-author-ava {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 700; color: #0A0E16;
+  flex-shrink: 0;
+  box-shadow: 0 2px 15px rgba(201, 168, 76, 0.2);
+}
+
+.hero-author-info { text-align: left; }
+.hero-author-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.hero-author-role { font-size: 12px; color: var(--text-dim); letter-spacing: 0.2px; }
+
+/* ═══════════════════════════════════════ */
+/*            QUIZ SECTION                */
+/* ═══════════════════════════════════════ */
+
+.section {
+  padding: 40px 0 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+#quiz-section { display: none; }
+
+.progress-bar-wrap {
+  width: 100%;
+  height: 5px;
+  background: rgba(201, 168, 76, 0.08);
+  border-radius: 5px;
+  margin-bottom: 40px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+  border-radius: 5px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+  position: relative;
+  box-shadow: 0 0 12px rgba(201, 168, 76, 0.4);
+}
+
+.progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: -2px;
+  width: 9px; height: 9px;
+  background: var(--accent-warm);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+  transition: opacity 0.3s;
+}
+
+.question-counter {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.question-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 6.5vw, 34px);
+  font-weight: 600;
+  margin-bottom: 32px;
+  line-height: 1.25;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.option-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid var(--bg-card-border);
+  border-radius: var(--radius-sm);
+  padding: 18px 22px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* Shimmer effect on hover */
+.option-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.06), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.option-btn:hover:not(.disabled)::before { left: 100%; }
+
+.option-btn:hover:not(.disabled) {
+  background: var(--bg-card-hover);
+  border-color: rgba(201, 168, 76, 0.2);
+  transform: translateX(5px);
+}
+
+.option-btn.selected-correct {
+  background: var(--correct-bg);
+  border-color: var(--correct);
+  color: var(--correct);
+  animation: correctPulse 0.6s ease-out;
+}
+
+.option-btn.selected-incorrect {
+  background: var(--incorrect-bg);
+  border-color: var(--incorrect);
+  color: var(--incorrect);
+  animation: wrongShake 0.5s ease-out;
+}
+
+.option-btn.reveal-correct {
+  border-color: var(--correct);
+  color: var(--correct);
+}
+
+.option-btn.disabled { cursor: default; opacity: 0.5; }
+.option-btn.disabled.selected-correct,
+.option-btn.disabled.selected-incorrect,
+.option-btn.disabled.reveal-correct { opacity: 1; }
+
+@keyframes correctPulse {
+  0% { box-shadow: 0 0 0 0 rgba(110, 234, 160, 0.4); }
+  70% { box-shadow: 0 0 0 12px rgba(110, 234, 160, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(110, 234, 160, 0); }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px); }
+  30% { transform: translateX(6px); }
+  45% { transform: translateX(-5px); }
+  60% { transform: translateX(5px); }
+  75% { transform: translateX(-2px); }
+  90% { transform: translateX(2px); }
+}
+
+.explanation-box {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 22px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  display: none;
+  animation: fadeSlideUp 0.4s ease-out;
+}
+
+.explanation-box strong { color: var(--text); }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-next {
+  display: none;
+  width: 100%;
+  margin-top: 24px;
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: fadeSlideUp 0.3s ease-out;
+}
+
+.btn-next:hover {
+  background: linear-gradient(135deg, var(--accent), #B8943E);
+  color: #0A0E16;
+  border-color: transparent;
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25);
+}
+
+/* ═══════════════════════════════════════ */
+/*          RESULTS SECTION               */
+/* ═══════════════════════════════════════ */
+
+#results-section { display: none; }
+
+.result-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius);
+  padding: 44px 28px;
+  text-align: center;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Golden gradient line at top */
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 5%, var(--accent), var(--accent-warm), var(--accent), transparent 95%);
+}
+
+/* Ambient glow inside card */
+.result-card::after {
+  content: '';
+  position: absolute;
+  top: -40px; left: 50%;
+  width: 200px; height: 100px;
+  background: radial-gradient(ellipse, rgba(201, 168, 76, 0.06) 0%, transparent 70%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.result-score {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 80px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent-warm), var(--accent-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.result-score span {
+  font-size: 34px;
+  -webkit-text-fill-color: var(--text-dim);
+}
+
+.result-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.result-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+/* ═══════════════════════════════════════ */
+/*        GUIDE / INSIGHTS SECTION        */
+/* ═══════════════════════════════════════ */
+
+#guide-section { display: none; }
+
+.guide-intro em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.insight-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer sweep on hover */
+.insight-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.04), transparent);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.insight-card:hover::after { left: 100%; }
+
+.insight-card:hover {
+  border-color: rgba(201, 168, 76, 0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.insight-card.open {
+  border-color: rgba(201, 168, 76, 0.2);
+  background: rgba(201, 168, 76, 0.05);
+}
+
+.insight-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.insight-icon { font-size: 28px; flex-shrink: 0; }
+
+.insight-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.insight-toggle {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--text-dim);
+  font-size: 16px;
+}
+
+.insight-card.open .insight-toggle {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: rotate(45deg);
+  background: var(--accent-glow);
+}
+
+.insight-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+  opacity: 0;
+}
+
+.insight-card.open .insight-body {
+  max-height: 700px;
+  opacity: 1;
+}
+
+.insight-content {
+  padding-top: 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.85;
+}
+
+.insight-content strong { color: var(--text); font-weight: 600; }
+
+/* ═══ Myth Tags ═══ */
+.myth-verdict {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+.myth-verdict.works { background: var(--correct-bg); color: var(--correct); }
+.myth-verdict.partial { background: var(--accent-soft); color: var(--accent-warm); }
+.myth-verdict.fail { background: var(--incorrect-bg); color: var(--incorrect); }
+
+/* ═══════════════════════════════════════ */
+/*        BREATHING TRAINER               */
+/* ═══════════════════════════════════════ */
+
+.breathing-trainer {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius);
+  padding: 44px 24px;
+  text-align: center;
+  margin: 28px 0 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient radial glow */
+.breathing-trainer::before {
+  content: '';
+  position: absolute;
+  top: 30%; left: 50%;
+  width: 300px; height: 300px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.breathing-trainer h3 {
+  font-size: 26px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.breathing-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.breath-circle-wrap {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto 28px;
+}
+
+/* Concentric rings */
+.breath-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  top: 50%; left: 50%;
+  width: 180px; height: 180px;
+  pointer-events: none;
+  transition: all 4s ease-in-out;
+}
+
+.breath-ring:nth-child(1) {
+  transform: translate(-50%, -50%) scale(1.22);
+  opacity: 0.12;
+  transition-delay: 0.05s;
+}
+
+.breath-ring:nth-child(2) {
+  transform: translate(-50%, -50%) scale(1.42);
+  opacity: 0.06;
+  transition-delay: 0.1s;
+}
+
+.breath-ring:nth-child(3) {
+  transform: translate(-50%, -50%) scale(1.62);
+  opacity: 0.03;
+  transition-delay: 0.15s;
+}
+
+/* Inhale state: rings expand */
+.breath-circle-wrap.inhale .breath-ring:nth-child(1) {
+  transform: translate(-50%, -50%) scale(1.55);
+  opacity: 0.2;
+}
+.breath-circle-wrap.inhale .breath-ring:nth-child(2) {
+  transform: translate(-50%, -50%) scale(1.8);
+  opacity: 0.1;
+}
+.breath-circle-wrap.inhale .breath-ring:nth-child(3) {
+  transform: translate(-50%, -50%) scale(2.05);
+  opacity: 0.05;
+}
+
+/* Exhale state: rings contract */
+.breath-circle-wrap.exhale .breath-ring:nth-child(1) {
+  transform: translate(-50%, -50%) scale(1.18);
+  opacity: 0.1;
+}
+.breath-circle-wrap.exhale .breath-ring:nth-child(2) {
+  transform: translate(-50%, -50%) scale(1.32);
+  opacity: 0.04;
+}
+.breath-circle-wrap.exhale .breath-ring:nth-child(3) {
+  transform: translate(-50%, -50%) scale(1.46);
+  opacity: 0.02;
+}
+
+/* Ambient glow behind circle */
+.breath-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 180px; height: 180px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.1) 0%, transparent 70%);
+  transition: all 4s ease-in-out;
+  pointer-events: none;
+}
+
+.breath-circle-wrap.inhale .breath-glow {
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.18) 0%, transparent 70%);
+}
+
+.breath-circle-wrap.exhale .breath-glow {
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.06) 0%, transparent 70%);
+}
+
+/* Orbiting particles */
+.breath-particles {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+}
+
+.breath-particles span {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.breath-circle-wrap.active .breath-particles span {
+  opacity: 0.5;
+}
+
+.breath-particles span:nth-child(1) { animation: orbit 10s linear infinite; animation-delay: 0s; }
+.breath-particles span:nth-child(2) { animation: orbit 10s linear infinite; animation-delay: -1.25s; }
+.breath-particles span:nth-child(3) { animation: orbit 10s linear infinite; animation-delay: -2.5s; }
+.breath-particles span:nth-child(4) { animation: orbit 10s linear infinite; animation-delay: -3.75s; }
+.breath-particles span:nth-child(5) { animation: orbit 10s linear infinite reverse; animation-delay: 0s; width: 2px; height: 2px; }
+.breath-particles span:nth-child(6) { animation: orbit 10s linear infinite reverse; animation-delay: -2.5s; width: 2px; height: 2px; }
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(105px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(105px) rotate(-360deg); }
+}
+
+.breath-circle {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 4s ease-in-out, border-color 4s ease-in-out;
+  z-index: 2;
+  background: rgba(201, 168, 76, 0.02);
+}
+
+.breath-circle.inhale {
+  transform: translate(-50%, -50%) scale(1.3);
+  box-shadow: 0 0 50px rgba(201, 168, 76, 0.15), inset 0 0 30px rgba(201, 168, 76, 0.05);
+  border-color: var(--accent-warm);
+}
+
+.breath-circle.exhale {
+  transform: translate(-50%, -50%) scale(1);
+  box-shadow: none;
+  border-color: rgba(201, 168, 76, 0.2);
+}
+
+.breath-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.breath-timer {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 22px;
+  min-height: 20px;
+  position: relative;
+  letter-spacing: 0.5px;
+}
+
+.btn-breath {
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  padding: 13px 34px;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  letter-spacing: 0.3px;
+}
+
+.btn-breath:hover {
+  background: linear-gradient(135deg, var(--accent), #B8943E);
+  color: #0A0E16;
+  border-color: transparent;
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25);
+}
+
+/* ═══════════════════════════════════════ */
+/*              FILM TIP                  */
+/* ═══════════════════════════════════════ */
+
+.film-tip {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin: 24px 0;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.film-tip-icon { font-size: 24px; flex-shrink: 0; padding-top: 2px; }
+.film-tip-text { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+.film-tip-text strong { color: var(--text); }
+
+/* ═══════════════════════════════════════ */
+/*              CTA SECTION               */
+/* ═══════════════════════════════════════ */
+
+#cta-section { display: none; }
+
+.cta-block {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 168, 76, 0.04) 0%, transparent 60%),
+    linear-gradient(160deg, #0F1520 0%, #0B1018 50%, #0E1420 100%);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius);
+  padding: 44px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Golden gradient line at top */
+.cta-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-warm), transparent);
+}
+
+.cta-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: #0A0E16;
+  margin: 0 auto 22px;
+  box-shadow: 0 4px 35px rgba(201, 168, 76, 0.25);
+  animation: floatAvatar 6s ease-in-out infinite;
+}
+
+@keyframes floatAvatar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.cta-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cta-role {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.cta-stats {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 22px;
+}
+
+.cta-stats strong { color: var(--text-muted); }
+
+.cta-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 28px;
+  font-style: italic;
+}
+
+.cta-services {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 34px;
+  text-align: left;
+}
+
+.cta-service {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  background: rgba(201, 168, 76, 0.03);
+  border: 1px solid rgba(201, 168, 76, 0.05);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.cta-service:hover {
+  background: rgba(201, 168, 76, 0.06);
+  border-color: rgba(201, 168, 76, 0.12);
+  transform: translateX(4px);
+}
+
+.cta-service-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+  background: rgba(201, 168, 76, 0.08);
+}
+
+.btn-telegram {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--accent), #B8943E);
+  color: #0A0E16;
+  border: none;
+  padding: 18px 42px;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.3px;
+}
+
+.btn-telegram:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(201, 168, 76, 0.35);
+}
+
+.btn-telegram svg { width: 20px; height: 20px; }
+
+/* ═══ Course promo ═══ */
+.course-promo {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius);
+  padding: 26px;
+  margin-top: 22px;
+  text-align: center;
+}
+
+.course-promo-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.course-promo-detail {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.course-promo-detail strong {
+  color: var(--accent);
+}
+
+/* ═══════════════════════════════════════ */
+/*              FOOTER                    */
+/* ═══════════════════════════════════════ */
+
+.footer {
+  text-align: center;
+  padding: 20px 20px 60px;
+  font-size: 12px;
+  color: var(--text-dim);
+  position: relative;
+  z-index: 1;
+}
+
+.footer-deco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  width: 80px;
+}
+
+.footer-deco::before,
+.footer-deco::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201, 168, 76, 0.2), transparent);
+}
+
+.footer-deco span {
+  width: 4px; height: 4px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  margin: 0 8px;
+  opacity: 0.3;
+}
+
+.footer a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.footer a:hover { opacity: 0.7; }
+
+.footer-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+/* ═══════════════════════════════════════ */
+/*            ANIMATIONS                  */
+/* ═══════════════════════════════════════ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.6s ease-out; }
+.fade-up { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Section entrance animation */
+.section-enter {
+  animation: sectionReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sectionReveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- Grain overlay for analog warmth -->
+<div class="grain"></div>
+
+<!-- Atmospheric background layers -->
+<div class="cosmos">
+  <div class="stars"></div>
+</div>
+<div class="wave-glow"></div>
+<div class="top-glow"></div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero-section">
+  <div class="container">
+    <div class="hero-badge">Интерактивный тест</div>
+    <h1>Владеешь ли ты <em>собой?</em></h1>
+    <p class="hero-sub">Узнай, насколько хорошо ты разбираешься в техниках самообладания и управления стрессом</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="startQuiz()">
+        Пройти тест <span class="arrow">→</span>
+      </button>
+    </div>
+    <p class="hero-note">6 вопросов · 3 минуты · без регистрации</p>
+
+    <div class="hero-author">
+      <div class="hero-author-ava">А</div>
+      <div class="hero-author-info">
+        <div class="hero-author-name">Александра Джазовая</div>
+        <div class="hero-author-role">Преподаватель по публичным выступлениям</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUIZ ═══ -->
+<section class="section" id="quiz-section">
+  <div class="container">
+    <div class="section-label">Тест</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <div id="quiz-body"></div>
+  </div>
+</section>
+
+<!-- ═══ RESULTS ═══ -->
+<section class="section" id="results-section">
+  <div class="container fade-up">
+    <div class="section-label">Результат</div>
+    <div class="result-card" id="result-card"></div>
+
+    <div class="film-tip">
+      <div class="film-tip-icon">🎬</div>
+      <div class="film-tip-text">
+        <strong>Рекомендация от Саши:</strong> посмотрите фильм «Дикие истории» — потрясающий пример того, как отсутствие самообладания приводит к непоправимым последствиям.
+      </div>
+    </div>
+
+    <button class="btn-primary" style="width:100%; justify-content:center; margin-top: 12px;" onclick="showGuide()">
+      Узнать ключевые инсайты <span class="arrow">→</span>
+    </button>
+  </div>
+</section>
+
+<!-- ═══ GUIDE ═══ -->
+<section class="section" id="guide-section">
+  <div class="container">
+    <div class="section-label">Полезное</div>
+    <h2 class="guide-intro" style="font-size: clamp(28px, 7.5vw, 38px); margin-bottom: 8px;">Что <em>действительно</em> работает</h2>
+    <p style="font-size:15px; color:var(--text-muted); margin-bottom:36px; line-height:1.7;">Саша разбирает популярные советы — и показывает, почему главный инструмент это тело, а не мысли</p>
+
+    <div class="insight-card reveal" onclick="toggleInsight(this)">
+      <div class="insight-header">
+        <div class="insight-icon">🫁</div>
+        <div class="insight-title">Три типа дыхания</div>
+        <div class="insight-toggle">+</div>
+      </div>
+      <div class="insight-body">
+        <div class="insight-content">
+          <strong>Смешанный</strong> — обычное спокойное дыхание, задействован межрёберный отдел. Мы так дышим большую часть дня.<br><br>
+          <strong>Верхнегрудной (стрессовый)</strong> — при стрессе грудь и ключицы сильно поднимаются. Кислород не доходит до нижних отделов лёгких, начинается гипоксия. Пульс ускоряется, температура растёт — лицо краснеет, кидает в жар.<br><br>
+          <strong>Диафрагмальный</strong> — грудь без движения, плавно надувается низ живота. Замедляет пульс, снижает температуру, стабилизирует эмоции. Все дети дышат именно так — поэтому у них такой громкий плач и сильный голос.
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-card reveal reveal-delay-1" onclick="toggleInsight(this)">
+      <div class="insight-header">
+        <div class="insight-icon">🧘</div>
+        <div class="insight-title">Почему популярные советы не работают</div>
+        <div class="insight-toggle">+</div>
+      </div>
+      <div class="insight-body">
+        <div class="insight-content">
+          <strong>Аффирмации</strong> — повторять «я спокоен» во время стресса бесполезно и может распалить ещё больше.
+          <div class="myth-verdict fail">Не работает в стрессе</div><br>
+          <strong>Визуализация</strong> — отлично при подготовке к выступлению, но бесполезно при внезапном стрессе.
+          <div class="myth-verdict partial">Частично</div><br>
+          <strong>Сила воли</strong> — хороша в спокойных условиях, но при стрессе самоконтроль исчезает первым.
+          <div class="myth-verdict partial">Частично</div><br>
+          <strong>Идеал для подражания</strong> — можно скопировать жесты и манеры, но невозможно скопировать чужую психику.
+          <div class="myth-verdict fail">Не работает</div><br>
+          <strong>Принять себя</strong> — хорошо для природных особенностей, но принимая вспыльчивость, вы закрепляете её.
+          <div class="myth-verdict partial">Частично</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-card reveal reveal-delay-2" onclick="toggleInsight(this)">
+      <div class="insight-header">
+        <div class="insight-icon">🛡️</div>
+        <div class="insight-title">Телесная стабилизация</div>
+        <div class="insight-toggle">+</div>
+      </div>
+      <div class="insight-body">
+        <div class="insight-content">
+          Единственное, что заставляет все популярные советы работать — это <strong>телесная стабилизация</strong>. Это процесс «рассасывания» хронического мышечного напряжения, которое изолирует нас от эмоций.<br><br>
+          Тело и психика непрерывно взаимодействуют через нейропептиды, гормоны и нейромедиаторы. Главный инструмент — <strong>привычка осознанно переключать дыхание</strong> с верхнегрудного на диафрагмальное. Это не просто сдерживает стресс, а по-настоящему успокаивает организм.
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-card reveal reveal-delay-3" onclick="toggleInsight(this)">
+      <div class="insight-header">
+        <div class="insight-icon">⭐</div>
+        <div class="insight-title">5 инструментов Саши</div>
+        <div class="insight-toggle">+</div>
+      </div>
+      <div class="insight-body">
+        <div class="insight-content">
+          <strong>1. Дыхание диафрагмой</strong> — главная привычка. Сначала вспоминаешь после стресса, потом — во время, а потом ловишь малейший верхнегрудной вдох.<br><br>
+          <strong>2. Расслабление тела</strong> — растяжка, массаж, горячие ванны. Перед сном: лёжа с закрытыми глазами «сканируете» тело от макушки до пяток, расслабляя каждый участок.<br><br>
+          <strong>3. Не накапливать раздражение</strong> — крик в лесу, громкая музыка, разговор с другом. У каждого свой способ.<br><br>
+          <strong>4. Ходьба с чувством каждого шага</strong> — минимум час, средний темп, «печатая» каждый шаг, будто втаптывая напряжение в землю.<br><br>
+          <strong>5. Ароматерапия</strong> — лаванда, бергамот, кедр, цитрусовые. Саша носит с собой масло грейпфрута или лемонграсса.
+        </div>
+      </div>
+    </div>
+
+    <!-- BREATHING TRAINER (enhanced) -->
+    <div class="breathing-trainer reveal reveal-delay-4">
+      <h3>Тренажёр дыхания</h3>
+      <p class="breathing-sub">Попробуйте прямо сейчас: дышите диафрагмой вместе с кругом</p>
+      <div class="breath-circle-wrap" id="breath-wrap">
+        <div class="breath-ring"></div>
+        <div class="breath-ring"></div>
+        <div class="breath-ring"></div>
+        <div class="breath-glow"></div>
+        <div class="breath-particles">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+        <div class="breath-circle" id="breath-circle">
+          <span class="breath-label" id="breath-label">Старт</span>
+        </div>
+      </div>
+      <div class="breath-timer" id="breath-timer"></div>
+      <button class="btn-breath" id="breath-btn" onclick="toggleBreathing()">Начать</button>
+    </div>
+
+    <button class="btn-primary" style="width:100%; justify-content:center; margin-top: 12px;" onclick="showCTA()">
+      Хочу узнать больше <span class="arrow">→</span>
+    </button>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="section" id="cta-section">
+  <div class="container">
+    <div class="section-label reveal">Следующий шаг</div>
+    <div class="cta-block reveal reveal-delay-1">
+      <div class="cta-avatar">А</div>
+      <div class="cta-name">Александра Джазовая</div>
+      <div class="cta-role">Преподаватель по публичным выступлениям</div>
+      <p class="cta-stats">Подготовила <strong>150+ спикеров</strong> · Обучила <strong>2 000+ человек</strong></p>
+      <p class="cta-desc">«Я помогаю сделать работающие публичные выступления вашей любимой привычкой»</p>
+      <div class="cta-services">
+        <div class="cta-service">
+          <div class="cta-service-icon">🎤</div>
+          <div>Подготовка к публичным выступлениям</div>
+        </div>
+        <div class="cta-service">
+          <div class="cta-service-icon">🧠</div>
+          <div>Техники самообладания и стрессоустойчивости</div>
+        </div>
+        <div class="cta-service">
+          <div class="cta-service-icon">🎵</div>
+          <div>Вокал, работа с голосом и интонацией</div>
+        </div>
+        <div class="cta-service">
+          <div class="cta-service-icon">👤</div>
+          <div>Индивидуальные занятия и курс из 15 занятий</div>
+        </div>
+      </div>
+      <a href="https://t.me/Jazzovaya" target="_blank" class="btn-telegram">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Написать Саше
+      </a>
+    </div>
+
+    <div class="course-promo reveal reveal-delay-2">
+      <div class="course-promo-title">Практический курс — 15 очных занятий</div>
+      <p class="course-promo-detail">
+        Москва, м. Комсомольская · Пятницы 19:00–22:00<br>
+        Камерная группа до 20 человек<br>
+        <strong>Старт: 20 марта 2026</strong>
+      </p>
+    </div>
+
+    <p class="reveal reveal-delay-3" style="text-align:center; margin-top:24px; font-size:14px; color:var(--text-muted);">
+      Запишитесь на бесплатную диагностику публичных выступлений
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-deco"><span></span></div>
+  <div class="footer-tagline">Дышите диафрагмой!</div>
+  <a href="https://t.me/Jazzovaya" target="_blank">@Jazzovaya</a> · Александра Джазовая
+</footer>
+
+<script>
+/* ═══════════════════════════════════════ */
+/*              QUIZ DATA                 */
+/* ═══════════════════════════════════════ */
+
+const questions = [
+  {
+    text: "Что такое самообладание?",
+    options: [
+      "Умение подавлять любые эмоции",
+      "Способность управлять своими действиями и реакциями",
+      "Полное отсутствие стресса",
+      "Навык игнорирования чужого мнения"
+    ],
+    correct: 1,
+    explanation: "Самообладание — это способность управлять своими действиями, проявлениями эмоций и внутренними побуждениями, контролировать сиюминутные импульсы. Не подавлять эмоции, а управлять реакциями."
+  },
+  {
+    text: "Помогут ли аффирмации «Я спокоен», если вас трясёт от злости?",
+    options: [
+      "Да, нужно повторять — и стресс уйдёт",
+      "Нет, скорее всего это распалит ещё больше",
+      "Да, но только если повторять шёпотом",
+      "Да, если делать это 10 минут подряд"
+    ],
+    correct: 1,
+    explanation: "Чтение аффирмаций может помочь успокоиться, но только благодаря переключению фокуса внимания. Таким же эффектом будут обладать 10-минутная пробежка, приседания или любая другая деятельность, на которой вы сконцентрируетесь. В момент активного стресса аффирмации бесполезны — они могут даже усилить раздражение. Сначала нужно стабилизировать тело (дыхание), и только потом подключать ментальные техники."
+  },
+  {
+    text: "Как называется тип дыхания, который автоматически включается при стрессе?",
+    options: [
+      "Диафрагмальный",
+      "Смешанный",
+      "Верхнегрудной",
+      "Брюшной"
+    ],
+    correct: 2,
+    explanation: "Верхнегрудной тип дыхания ещё называют «стрессовым». При нём сильно поднимаются грудь и ключицы, пульс ускоряется, температура тела растёт — и стресс усугубляется."
+  },
+  {
+    text: "Что происходит с организмом при диафрагмальном дыхании?",
+    options: [
+      "Пульс ускоряется и бодрит",
+      "Ритм сердца замедляется, температура снижается",
+      "Повышается артериальное давление",
+      "Усиливается выброс адреналина"
+    ],
+    correct: 1,
+    explanation: "Дыхание, пульс и температура тела регулируются в стволе головного мозга. При диафрагмальном дыхании ритм сердца замедляется и температура снижается — организм физиологически успокаивается."
+  },
+  {
+    text: "Преподаватель йоги вышел на сцену и его накрыл стресс. Почему он не воспользовался дыхательными техниками?",
+    options: [
+      "Он их не знал",
+      "Техники не работают на сцене",
+      "Он просто об этом не подумал в моменте",
+      "Ему не хватило силы воли"
+    ],
+    correct: 2,
+    explanation: "Он знал техники, но в стрессе просто не вспомнил о них. Отсюда принцип: «Всё, что было на коврике, остаётся на коврике». Нужна не просто техника, а устойчивая осознанная привычка."
+  },
+  {
+    text: "Какой инструмент Саша называет ключевым для телесной стабилизации?",
+    options: [
+      "Медитация",
+      "Регулярный массаж",
+      "Правильное дыхание",
+      "Занятия спортом"
+    ],
+    correct: 2,
+    explanation: "Основной и ключевой инструмент — правильное дыхание. Привычка осознанно переключать тип дыхания с верхнегрудного на диафрагмальное позволяет не сдерживать стресс, а по-настоящему успокаиваться."
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+/* ═══════════════════════════════════════ */
+/*              QUIZ LOGIC                */
+/* ═══════════════════════════════════════ */
+
+function startQuiz() {
+  document.getElementById('hero-section').style.display = 'none';
+  const quizSection = document.getElementById('quiz-section');
+  quizSection.style.display = 'block';
+  quizSection.classList.add('section-enter');
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuestion() {
+  const q = questions[currentQuestion];
+  const total = questions.length;
+  const progress = ((currentQuestion) / total) * 100;
+  document.getElementById('progress-fill').style.width = progress + '%';
+
+  let html = `
+    <div class="fade-in">
+      <div class="question-counter">Вопрос ${currentQuestion + 1} из ${total}</div>
+      <div class="question-text">${q.text}</div>
+      <div class="options-list" id="options-list">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn" onclick="selectAnswer(${i})" data-index="${i}">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="explanation-box" id="explanation-box">${q.explanation}</div>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">
+        ${currentQuestion < total - 1 ? 'Следующий вопрос →' : 'Посмотреть результат →'}
+      </button>
+    </div>
+  `;
+  document.getElementById('quiz-body').innerHTML = html;
+}
+
+function selectAnswer(index) {
+  const q = questions[currentQuestion];
+  const buttons = document.querySelectorAll('.option-btn');
+  buttons.forEach(btn => {
+    btn.classList.add('disabled');
+    const i = parseInt(btn.dataset.index);
+    if (i === q.correct) btn.classList.add(i === index ? 'selected-correct' : 'reveal-correct');
+    if (i === index && i !== q.correct) btn.classList.add('selected-incorrect');
+  });
+  if (index === q.correct) score++;
+  document.getElementById('explanation-box').style.display = 'block';
+  document.getElementById('btn-next').style.display = 'block';
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    renderQuestion();
+    window.scrollTo({ top: document.getElementById('quiz-section').offsetTop - 20, behavior: 'smooth' });
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById('quiz-section').style.display = 'none';
+  const resultsSection = document.getElementById('results-section');
+  resultsSection.style.display = 'block';
+  resultsSection.classList.add('section-enter');
+
+  const total = questions.length;
+  let title, desc;
+  if (score <= 2) {
+    title = "Начало пути";
+    desc = "Вы только начинаете знакомиться с техниками самообладания — и это прекрасно! У Саши есть конкретные инструменты, которые помогут вам управлять стрессом и чувствовать себя уверенно в любой ситуации.";
+  } else if (score <= 4) {
+    title = "Хорошая база";
+    desc = "У вас есть понимание основ, но некоторые нюансы пока ускользают. Именно в деталях скрывается разница между «знаю теорию» и «могу применить в стрессе». Саша помогает превращать знания в привычки.";
+  } else {
+    title = "Впечатляет!";
+    desc = "Вы отлично разбираетесь в теме! Следующий шаг — превратить знания в автоматические реакции. Саша поможет довести навыки до уровня, где они работают даже в самых стрессовых ситуациях.";
+  }
+
+  document.getElementById('result-card').innerHTML = `
+    <div class="result-score"><span class="score-num" data-target="${score}">0</span><span>/${total}</span></div>
+    <div class="result-title">${title}</div>
+    <p class="result-desc">${desc}</p>
+  `;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Animate score counter
+  setTimeout(() => {
+    const scoreEl = document.querySelector('.score-num');
+    if (scoreEl) animateCounter(scoreEl, parseInt(scoreEl.dataset.target));
+  }, 300);
+}
+
+function animateCounter(el, target) {
+  let current = 0;
+  const step = () => {
+    if (current < target) {
+      current++;
+      el.textContent = current;
+      setTimeout(step, 180);
+    }
+  };
+  step();
+}
+
+function showGuide() {
+  const guideSection = document.getElementById('guide-section');
+  guideSection.style.display = 'block';
+  guideSection.classList.add('section-enter');
+  setTimeout(() => {
+    guideSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Trigger reveal for cards within guide
+    triggerReveals();
+  }, 50);
+}
+
+function showCTA() {
+  const ctaSection = document.getElementById('cta-section');
+  ctaSection.style.display = 'block';
+  ctaSection.classList.add('section-enter');
+  setTimeout(() => {
+    ctaSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    triggerReveals();
+  }, 50);
+}
+
+function toggleInsight(card) { card.classList.toggle('open'); }
+
+/* ═══════════════════════════════════════ */
+/*          BREATHING TRAINER             */
+/* ═══════════════════════════════════════ */
+
+let breathingActive = false;
+let breathCycles = 0;
+
+function toggleBreathing() {
+  const btn = document.getElementById('breath-btn');
+  if (breathingActive) { stopBreathing(); btn.textContent = 'Начать'; }
+  else { startBreathing(); btn.textContent = 'Остановить'; }
+}
+
+function startBreathing() {
+  breathingActive = true;
+  breathCycles = 0;
+  document.getElementById('breath-wrap').classList.add('active');
+  doCycle();
+}
+
+function doCycle() {
+  if (!breathingActive) return;
+  const wrap = document.getElementById('breath-wrap');
+  const circle = document.getElementById('breath-circle');
+  const label = document.getElementById('breath-label');
+  const timer = document.getElementById('breath-timer');
+
+  // Inhale phase
+  wrap.classList.add('inhale');
+  wrap.classList.remove('exhale');
+  circle.className = 'breath-circle inhale';
+  label.textContent = 'Вдох';
+  let sec = 4;
+  timer.textContent = sec + ' сек';
+  const inhaleCounter = setInterval(() => {
+    sec--;
+    if (sec > 0) timer.textContent = sec + ' сек';
+    else clearInterval(inhaleCounter);
+  }, 1000);
+
+  setTimeout(() => {
+    if (!breathingActive) return;
+
+    // Exhale phase
+    wrap.classList.remove('inhale');
+    wrap.classList.add('exhale');
+    circle.className = 'breath-circle exhale';
+    label.textContent = 'Выдох';
+    let sec2 = 6;
+    timer.textContent = sec2 + ' сек';
+    const exhaleCounter = setInterval(() => {
+      sec2--;
+      if (sec2 > 0) timer.textContent = sec2 + ' сек';
+      else clearInterval(exhaleCounter);
+    }, 1000);
+
+    setTimeout(() => {
+      breathCycles++;
+      if (breathCycles >= 5) {
+        stopBreathing();
+        document.getElementById('breath-btn').textContent = 'Ещё раз';
+        document.getElementById('breath-timer').textContent = 'Готово! 5 циклов пройдено ✓';
+      } else { doCycle(); }
+    }, 6000);
+  }, 4000);
+}
+
+function stopBreathing() {
+  breathingActive = false;
+  const wrap = document.getElementById('breath-wrap');
+  wrap.classList.remove('inhale', 'exhale', 'active');
+  document.getElementById('breath-circle').className = 'breath-circle';
+  document.getElementById('breath-label').textContent = 'Старт';
+}
+
+/* ═══════════════════════════════════════ */
+/*        SCROLL REVEAL (IntersectionObserver) */
+/* ═══════════════════════════════════════ */
+
+function triggerReveals() {
+  const reveals = document.querySelectorAll('.reveal:not(.visible)');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+}
+
+// Initial observer
+document.addEventListener('DOMContentLoaded', triggerReveals);
+
+/* ═══════════════════════════════════════ */
+/*        PARALLAX STARS                  */
+/* ═══════════════════════════════════════ */
+
+(function() {
+  const stars = document.querySelector('.stars');
+  if (!stars) return;
+
+  let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    targetX = (e.clientX / window.innerWidth - 0.5) * 16;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 16;
+  });
+
+  function animateParallax() {
+    currentX += (targetX - currentX) * 0.06;
+    currentY += (targetY - currentY) * 0.06;
+    stars.style.transform = `translate(${currentX}px, ${currentY}px)`;
+    requestAnimationFrame(animateParallax);
+  }
+
+  animateParallax();
+})();
+
+/* ═══════════════════════════════════════ */
+/*        BUTTON RIPPLE EFFECT            */
+/* ═══════════════════════════════════════ */
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.btn-primary, .btn-telegram, .btn-breath');
+  if (!btn) return;
+
+  const ripple = document.createElement('span');
+  ripple.classList.add('btn-ripple');
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  ripple.style.width = ripple.style.height = size + 'px';
+  ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+  ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+});
+</script>
+
+</body>
+</html>
